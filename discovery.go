@@ -7,7 +7,7 @@ import (
 	"path/filepath"
 	"strings"
 
-	"code.google.com/p/go-uuid/uuid"
+	"github.com/google/uuid"
 
 	"github.com/telecoda/go-saic/db"
 	"github.com/telecoda/go-saic/models"
@@ -29,7 +29,7 @@ func DiscoverImages(sourceImagesPath string) error {
 				strings.HasSuffix(filename, ".gif") {
 				fmt.Printf(".")
 				sourceImage := new(models.ImageDetail)
-				sourceImage.Id = uuid.New()
+				sourceImage.Id = uuid.New().String()
 				sourceImage.FilePath = path
 				sourceImage.Filename = fileInfo.Name()
 				sourceImage.Size = fileInfo.Size()
