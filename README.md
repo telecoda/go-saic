@@ -1,5 +1,4 @@
-#go-saic
-<a href="https://dl.dropboxusercontent.com/u/13846060/go-saic-gopher.png"><img src="https://dl.dropboxusercontent.com/u/13846060/go-saic-gopher-scaled.png" alt="go-saic gopher" align="right"/></a>
+# go-saic
 
 Written by @telecoda
  
@@ -11,7 +10,7 @@ To get command parameters type:
 
     go-saic -?
     
-##Building
+## Building
 First fetch all the dependencies:
 
 
@@ -21,7 +20,7 @@ First fetch all the dependencies:
 
 That's it.   
 
-##Command options
+## Command options
 
     -R=false: repair & compact db
     -X=false: clear image db
@@ -37,9 +36,9 @@ That's it.
     -thumb_dir="data/output/thumbnail_images": directory to create thumbnails images in
     -tile_size=32: size of image tiles in output image, width & height are the same
     -type="matched": Type of mosaic (tinted or matched)      
-##Example usage
+## Example usage
 
-###search for pictures, create thumbnail and create a mosaic image
+### search for pictures, create thumbnail and create a mosaic image
 
     go-saic -d -source_dir data/input/sourceimages/ -r -t -f=data/input/testimages/testimage.png -m -type=tinted
 This command will discover images in the data/input/sourceimages directory recursively.
@@ -59,11 +58,11 @@ tile_size parameter is optional
 
 
 
-##How it works?
+## How it works?
 This section describes the basic functionality of the software:
 
 
-###Step one: Source image discovery (-d)
+### Step one: Source image discovery (-d)
 
 * Prerequisites:- needs a directory containing images.
 
@@ -77,7 +76,7 @@ The process creates smaller scaled thumbnails of the source images in a separate
 
 Steps one and two can be run in isolation if this is a long running task.
 
-###Step three: Thumbnail image colour analysis
+### Step three: Thumbnail image colour analysis
 This is run as part of the thumbnailing process.
 
 This step will analyse the thumbails that have been produced and calculate the most prominent colour in the image.  Thumbnail details will be stored in the image DB.
@@ -94,7 +93,7 @@ go-saic supports two different methods for rendering mosaics
 
 **"matched" & "tinted"**
 
-##Image DB
+## Image DB
 go-saic creates a simple database of images during the discovery and thumbnailing processes.  This is stored locally in a JSON database using [tiedot nosql db in golang
 ](https://github.com/HouzuoGuo/tiedot)
 If the database doesn't exist it will be created.  To trash and rebuild the database use:-
@@ -106,7 +105,7 @@ You can list the content of the db like this:-
     go-saic -l 
 
 
-##Mosaic Types
+## Mosaic Types
 go-saic supports two different photo mosaic types
 
 The mosaic type is specified using the -type parameter
@@ -114,7 +113,7 @@ The mosaic type is specified using the -type parameter
     -type=tinted
     -type=matched
 
-###type=matched
+### type=matched
 
 To create a matched mosaic the following process occurs:-
 
@@ -124,7 +123,7 @@ To create a matched mosaic the following process occurs:-
 * search thumbnails DB for images of a similar colour (this looks for a close match then gets progressively more relaxed.  Therefore if there are no decent matches you could end up with anything!)
 * For each image tile, scale the thumbnail image to match the tile_size and draw it
 
-###type=tinted
+### type=tinted
 When using a small set of images you'll probably not get a decent match so a little jiggery-pokery is necessary....  This is how tinted mosaics came about.
 
 To create a tinted mosaic the following process occurs:-
@@ -140,13 +139,13 @@ To create a tinted mosaic the following process occurs:-
 * Merge the two together and you get a nice tinted image of the scaled thumbnail
 * It should bear some resemblance the original image
 
-##Other notes
+## Other notes
 There are other options that let you tweak the output such as:
 
     -output_width=2048   // this will scale the size of the output image
     -tile_size=64        // this alters the size of tiles draw
 
-##Thumbnail tips
+## Thumbnail tips
 Thumbnails are always square.  Maybe it was me being lazy but it makes the whole process MUCH easier.  The minimum dimension is chosen as the size and then a square is cropped from the centre of the image.
 
 Thumbnails are always 128x128 pixel.  I was lazy and didn't want to add another parameter.  Maybe I will one day...
