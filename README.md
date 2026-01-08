@@ -4,6 +4,9 @@ Written by @telecoda
  
 Image mosaic generator in go-lang
 
+<img width="2048" height="1985" alt="MosaicSymbol64" src="https://github.com/user-attachments/assets/729724fd-6d17-48f4-8a7b-6cc239977f7b" />
+
+
 I know there are a gazillion free image mosaic utilies out there.  I decided to write this as an interesting coding exercise.
 
 To get command parameters type:
